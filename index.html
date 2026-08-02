@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sumanth Kumar Ramasani — Senior QA Automation Engineer</title>
+<meta name="description" content="Portfolio of Sumanth Kumar Ramasani, Senior QA Automation Engineer with 6+ years in banking and finance QA — Selenium, API testing, SQL/ETL, Appium, Jenkins, and AWS." />
+<meta name="author" content="Sumanth Kumar Ramasani" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --surface:#FFFFFF;
+    --ink:#0E1726;
+    --muted:#5A6473;
+    --line:#E4E8EE;
+    --blue:#1F6FEB;
+    --blue-ink:#0B4FBF;
+    --pass:#1A7F37;
+    --pass-bg:#E4F5E9;
+    --pass-line:#BEE6C9;
+    --shadow:0 1px 2px rgba(14,23,38,.04),0 12px 32px rgba(14,23,38,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.02em;
+    color:var(--blue-ink);text-transform:lowercase;margin:0 0 14px;
+  }
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em;}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;background:rgba(246,247,249,.85);
+    backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Sora";font-weight:700;font-size:1.02rem;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px var(--pass-bg);}
+  .nav-links{display:flex;gap:24px;align-items:center;}
+  .nav-links a{font-size:.92rem;color:var(--muted);font-weight:500;}
+  .nav-links a:hover{color:var(--ink);}
+  .badge{
+    font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--pass);
+    background:var(--pass-bg);border:1px solid var(--pass-line);padding:5px 10px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pass);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;}
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 0 48px;}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:700;}
+  .hero .role{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--blue-ink);font-weight:600;font-family:"Sora";margin-top:10px;}
+  .hero p.lead{font-size:1.08rem;color:var(--muted);max-width:640px;margin:20px 0 30px;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;
+    padding:12px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.15s;
+  }
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--blue-ink);transform:translateY(-1px);}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue-ink);}
+
+  /* pipeline strip (signature) */
+  .pipeline{
+    margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .pipeline .pbar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:#FBFCFD;}
+  .pipeline .pbar .cx{width:11px;height:11px;border-radius:50%;background:#E1E5EC;}
+  .pipeline .pbar .cx.g{background:var(--pass);}
+  .pipeline .pbar .pt{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);}
+  .stages{display:flex;flex-wrap:wrap;gap:10px;padding:18px 16px;}
+  .stage{
+    display:flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:.82rem;
+    color:var(--ink);background:var(--pass-bg);border:1px solid var(--pass-line);border-radius:8px;padding:9px 13px;
+  }
+  .stage .ck{color:var(--pass);font-weight:700;}
+  .stage .ar{color:var(--muted);}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0;border-top:1px solid var(--line);}
+  .sec-head{margin-bottom:30px;}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:700;}
+  .sec-head p{color:var(--muted);margin:10px 0 0;max-width:680px;}
+
+  .about-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:36px;align-items:start;}
+  .about-grid p{color:#333c4a;font-size:1.03rem;margin:0 0 16px;}
+  .factcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;}
+  .factcard h3{font-size:.82rem;font-family:"JetBrains Mono",monospace;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;}
+  .factcard ul{list-style:none;margin:0;padding:0;}
+  .factcard li{display:flex;gap:10px;padding:7px 0;font-size:.95rem;border-bottom:1px dashed var(--line);}
+  .factcard li:last-child{border-bottom:none;}
+  .factcard li .k{color:var(--muted);min-width:92px;}
+  .factcard li .v{font-weight:600;}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .skillcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;}
+  .skillcard h3{font-size:1.02rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+  .skillcard h3 .tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--blue-ink);background:#EAF1FE;border:1px solid #D3E2FD;padding:2px 8px;border-radius:6px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{
+    font-size:.86rem;font-weight:500;color:var(--pass);background:var(--pass-bg);border:1px solid var(--pass-line);
+    padding:6px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .pill::before{content:"\2713";font-size:.78rem;font-weight:700;}
+  .coverage{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;}
+  .coverage .lbl{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+  .coverage .row{display:flex;flex-wrap:wrap;gap:8px;}
+  .coverage .t{font-size:.85rem;color:var(--ink);background:#F2F5F9;border:1px solid var(--line);border-radius:999px;padding:5px 11px;}
+
+  /* experience timeline */
+  .timeline{position:relative;margin-left:6px;}
+  .titem{position:relative;padding:0 0 34px 30px;border-left:2px solid var(--line);}
+  .titem:last-child{border-left-color:transparent;padding-bottom:0;}
+  .titem::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--blue);}
+  .titem .when{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);}
+  .titem h3{font-size:1.12rem;font-weight:600;margin:5px 0 2px;}
+  .titem .org{color:var(--blue-ink);font-weight:600;font-size:.96rem;}
+  .titem ul{margin:12px 0 0;padding-left:18px;color:#333c4a;font-size:.97rem;}
+  .titem li{margin-bottom:6px;}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;transition:.18s;}
+  .proj:hover{transform:translateY(-3px);border-color:#C9D6EA;}
+  .proj .ptop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;}
+  .proj .status{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--pass);background:var(--pass-bg);border:1px solid var(--pass-line);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+  .proj h3{font-size:1.06rem;font-weight:600;margin-bottom:8px;}
+  .proj p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1;}
+  .proj .result{font-size:.86rem;color:var(--ink);background:#F2F5F9;border-radius:8px;padding:9px 12px;margin-bottom:14px;font-weight:500;}
+  .proj .stack{display:flex;flex-wrap:wrap;gap:6px;}
+  .proj .stack span{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px;}
+
+  /* resume + education */
+  .resume-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start;}
+  .edu-list{list-style:none;margin:0;padding:0;}
+  .edu-list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px;}
+  .edu-list li:last-child{margin-bottom:0;}
+  .edu-list .deg{font-weight:600;font-size:1rem;}
+  .edu-list .sch{color:var(--muted);font-size:.92rem;margin-top:2px;}
+
+  /* contact */
+  .contact-card{background:var(--ink);border-radius:20px;padding:44px;color:#EAEEF4;text-align:center;box-shadow:var(--shadow);}
+  .contact-card h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.2rem);}
+  .contact-card p{color:#AEB8C6;max-width:540px;margin:14px auto 26px;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .contact-links a{
+    display:inline-flex;align-items:center;gap:9px;background:#1B2634;border:1px solid #2A3646;color:#EAEEF4;
+    padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.15s;
+  }
+  .contact-links a:hover{background:#243141;border-color:var(--blue);}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.86rem;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* responsive */
+  @media(max-width:820px){
+    .about-grid,.skills-grid,.proj-grid,.resume-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:absolute;top:64px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);
+      flex-direction:column;gap:0;padding:8px 0;display:none;box-shadow:var(--shadow);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 24px;width:100%;}
+    .badge.nav-badge{display:none;}
+    .menu-btn{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="dot"></span>Sumanth Kumar Ramasani</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+      <span class="badge nav-badge">build: passing</span>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<a id="top"></a>
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <p class="eyebrow">// senior qa automation engineer</p>
+    <h1>I build test suites that catch bugs<br/>before your users do.</h1>
+    <p class="role">Sumanth Kumar Ramasani</p>
+    <p class="lead">Senior QA Automation Engineer with 6+ years testing enterprise web and finance applications — leading global QA teams and building reliable automation across Selenium, REST/SOAP APIs, SQL/ETL, and Jenkins CI/CD pipelines that keep releases green.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="#resume">Download résumé</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <!-- signature: passing pipeline -->
+    <div class="pipeline reveal">
+      <div class="pbar">
+        <span class="cx"></span><span class="cx"></span><span class="cx g"></span>
+        <span class="pt">ci/cd&nbsp;·&nbsp;regression-suite&nbsp;·&nbsp;all checks passed</span>
+      </div>
+      <div class="stages">
+        <span class="stage"><span class="ck">&#10003;</span> plan <span class="ar">&rarr;</span></span>
+        <span class="stage"><span class="ck">&#10003;</span> automate <span class="ar">&rarr;</span></span>
+        <span class="stage"><span class="ck">&#10003;</span> test <span class="ar">&rarr;</span></span>
+        <span class="stage"><span class="ck">&#10003;</span> report <span class="ar">&rarr;</span></span>
+        <span class="stage"><span class="ck">&#10003;</span> release</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// about.spec</p>
+      <h2>About me</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I'm a Senior QA Automation Engineer with over six years of experience in manual and automated testing for web and UI applications, much of it in banking and financial services. I've owned QA strategy, test plans, and test cases from planning through final release sign-off.</p>
+        <p>My day-to-day spans UI automation with Selenium, REST and SOAP web-service testing, backend validation with complex SQL, and ETL/data-conversion testing from source systems to the data warehouse. I wire suites into Jenkins so regression runs on every build, and I work fluently across Agile and Scrum delivery.</p>
+        <p>Alongside hands-on engineering, I've led and mentored large global QA teams — coordinating offshore and onshore testers, driving process improvements, and being accountable for quality across the full SDLC.</p>
+      </div>
+      <div class="factcard">
+        <h3>At a glance</h3>
+        <ul>
+          <li><span class="k">Role</span><span class="v">Senior QA Automation Engineer</span></li>
+          <li><span class="k">Experience</span><span class="v">6+ years</span></li>
+          <li><span class="k">Domain</span><span class="v">Banking &amp; Finance</span></li>
+          <li><span class="k">Core</span><span class="v">Selenium · API · SQL/ETL</span></li>
+          <li><span class="k">CI/CD</span><span class="v">Jenkins · AWS</span></li>
+          <li><span class="k">Practice</span><span class="v">Agile / Scrum</span></li>
+          <li><span class="k">Based in</span><span class="v">Delaware, USA</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// skills.spec</p>
+      <h2>Technical skills</h2>
+      <p>Grouped by where they live in the testing lifecycle — each backed by hands-on, applied experience across enterprise projects.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skillcard">
+        <h3>Test automation <span class="tag">ui</span></h3>
+        <div class="pills">
+          <span class="pill">Selenium WebDriver</span>
+          <span class="pill">TestNG</span>
+          <span class="pill">JUnit</span>
+          <span class="pill">Cucumber / BDD</span>
+          <span class="pill">UFT / QTP</span>
+          <span class="pill">TestComplete</span>
+          <span class="pill">Appium (Mobile)</span>
+          <span class="pill">Maven</span>
+        </div>
+      </div>
+      <div class="skillcard">
+        <h3>API &amp; web services <span class="tag">backend</span></h3>
+        <div class="pills">
+          <span class="pill">REST API</span>
+          <span class="pill">Postman</span>
+          <span class="pill">SOAP UI</span>
+          <span class="pill">XML / WSDL</span>
+          <span class="pill">Microservices</span>
+          <span class="pill">Spring Boot</span>
+        </div>
+      </div>
+      <div class="skillcard">
+        <h3>Databases &amp; ETL <span class="tag">data</span></h3>
+        <div class="pills">
+          <span class="pill">SQL</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Oracle</span>
+          <span class="pill">Sybase</span>
+          <span class="pill">ETL / Data Warehouse</span>
+          <span class="pill">Data Conversion</span>
+        </div>
+      </div>
+      <div class="skillcard">
+        <h3>CI/CD &amp; cloud <span class="tag">pipeline</span></h3>
+        <div class="pills">
+          <span class="pill">Jenkins</span>
+          <span class="pill">Git / GitHub</span>
+          <span class="pill">AWS (EC2)</span>
+          <span class="pill">Maven</span>
+          <span class="pill">UNIX / Linux</span>
+        </div>
+      </div>
+      <div class="skillcard">
+        <h3>Test management <span class="tag">tools</span></h3>
+        <div class="pills">
+          <span class="pill">HP ALM / Quality Center</span>
+          <span class="pill">JIRA</span>
+          <span class="pill">VersionOne</span>
+          <span class="pill">Silk Central</span>
+          <span class="pill">Bugzilla</span>
+        </div>
+      </div>
+      <div class="skillcard">
+        <h3>Languages &amp; methods <span class="tag">craft</span></h3>
+        <div class="pills">
+          <span class="pill">Java</span>
+          <span class="pill">Python</span>
+          <span class="pill">Ruby</span>
+          <span class="pill">Agile / Scrum</span>
+          <span class="pill">Waterfall / V-Model</span>
+          <span class="pill">JMeter (Perf)</span>
+        </div>
+      </div>
+    </div>
+    <div class="coverage reveal">
+      <div class="lbl">Testing coverage</div>
+      <div class="row">
+        <span class="t">Functional</span><span class="t">Regression</span><span class="t">Smoke</span><span class="t">Sanity</span>
+        <span class="t">Integration</span><span class="t">System / UAT</span><span class="t">Security</span><span class="t">Compatibility</span>
+        <span class="t">Black &amp; Grey box</span><span class="t">Performance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// experience.log</p>
+      <h2>Experience</h2>
+      <p>Six-plus years across finance and telecom, spanning automation engineering and QA leadership.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="titem">
+        <span class="when">Mar 2023 — Present</span>
+        <h3>QA Test Automation Lead</h3>
+        <div class="org">Techrobots Inc</div>
+        <ul>
+          <li>Lead, mentor, and assign work to a global manual &amp; automation testing team, including coaching on Agile methodology.</li>
+          <li>Own final QA sign-off on all releases, coordinating with Development and Professional Services to clear backlog.</li>
+          <li>Validate collateral &amp; margin-management features — Margin Calls, Agreement Management, Portfolio Reconciliation, Cash Collateral, and Collateral Orders.</li>
+          <li>Test RESTful APIs and microservices (Inventory, Credit Check, Product Catalog, Cart &amp; Checkout) built on Spring Boot.</li>
+          <li>Build data-driven automation with Selenium WebDriver and TestComplete; track work in JIRA, VersionOne, and Silk Central.</li>
+        </ul>
+      </div>
+      <div class="titem">
+        <span class="when">Feb 2022 — Feb 2023</span>
+        <h3>QA Automation Engineer</h3>
+        <div class="org">Fortress Consulting — TD Bank, Hartford, CT</div>
+        <ul>
+          <li>Tested the compliance and AML portfolio, including data-conversion and regulatory projects.</li>
+          <li>Wrote complex SQL to verify data conversion from source systems to the data warehouse, Cognos reports, and ETL processes.</li>
+          <li>Automated regression with Selenium WebDriver and integrated it into Jenkins for nightly batch runs.</li>
+          <li>Built Cucumber/Ruby test scenarios and verified data integrity with SQL; reported results through Quality Center.</li>
+        </ul>
+      </div>
+      <div class="titem">
+        <span class="when">Aug 2019 — Jul 2021</span>
+        <h3>Software QA Engineer (Manual &amp; Automation)</h3>
+        <div class="org">TD Bank, Hartford, CT</div>
+        <ul>
+          <li>Worked across the full SDLC and authored BRD, SRS, FSD, and requirement-traceability documentation.</li>
+          <li>Created UFT batch tests, shared object repositories, and data-driven scripts for regression and end-to-end coverage.</li>
+          <li>Built a TestNG + WebDriver + Java framework that cut regression testing time.</li>
+          <li>Ran cross-browser Selenium tests, validated web services with SOAP UI, and performed AWS cloud and backend SQL testing (MySQL, Sybase).</li>
+        </ul>
+      </div>
+      <div class="titem">
+        <span class="when">Mar 2017 — Jul 2019</span>
+        <h3>QA Automation Engineer</h3>
+        <div class="org">Verizon (Offshore, India)</div>
+        <ul>
+          <li>Designed test strategy and plans and automated functional testing with Selenium WebDriver.</li>
+          <li>Implemented a Selenium + TestNG + Maven framework in Java/JUnit using industry-standard design patterns.</li>
+          <li>Automated mobile testing on Android and iOS with Appium (gestures, Appium Inspector, UI Automator).</li>
+          <li>Tested web services with Postman, tracked defects in HP ALM, and ran load/performance tests with JMeter.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// projects/</p>
+      <h2>Featured work</h2>
+      <p>Representative initiatives drawn from my professional experience.</p>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="proj">
+        <div class="ptop"><h3>Collateral &amp; Margin Management QA</h3><span class="status">&#10003; delivered</span></div>
+        <p>Data-driven Selenium + TestComplete suite validating margin calls, portfolio reconciliation, and collateral workflows, plus REST/microservice API checks on a Spring Boot platform.</p>
+        <div class="result">Enabled confident, repeatable release sign-off across a global QA team.</div>
+        <div class="stack"><span>Selenium</span><span>TestComplete</span><span>REST API</span><span>TestNG</span></div>
+      </div>
+      <div class="proj">
+        <div class="ptop"><h3>Banking AML &amp; Data-Conversion Testing</h3><span class="status">&#10003; delivered</span></div>
+        <p>Complex SQL validation of source-to-warehouse ETL and Cognos reporting for an AML/compliance portfolio, with Cucumber/Ruby scenarios and Jenkins nightly regression.</p>
+        <div class="result">Verified data integrity across regulated financial pipelines.</div>
+        <div class="stack"><span>SQL</span><span>ETL</span><span>Cucumber</span><span>Jenkins</span></div>
+      </div>
+      <div class="proj">
+        <div class="ptop"><h3>Mobile + API Automation Framework</h3><span class="status">&#10003; delivered</span></div>
+        <p>Reusable Selenium + TestNG + Maven framework in Java with Appium coverage on Android and iOS and Postman API tests, plus JMeter performance runs.</p>
+        <div class="result">Cut script-development time using a maintainable design-pattern approach.</div>
+        <div class="stack"><span>Selenium</span><span>Appium</span><span>Postman</span><span>JMeter</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME + EDUCATION -->
+  <section id="resume">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// resume.pdf &amp; education</p>
+      <h2>Résumé &amp; education</h2>
+      <p>Download the full résumé, or review my academic background below.</p>
+    </div>
+    <div class="resume-grid reveal">
+      <div>
+        <a class="btn btn-primary" href="resume.pdf" download>Download résumé (PDF)</a>
+        <p class="mono" style="font-size:.8rem;color:var(--muted);margin-top:14px;">A PDF résumé (<b>resume.pdf</b>) is included in this project folder.</p>
+      </div>
+      <ul class="edu-list">
+        <li>
+          <div class="deg">Master's — Engineering Management</div>
+          <div class="sch">Cumberland University, Tennessee</div>
+        </li>
+        <li>
+          <div class="deg">Master's — Information Technology (MSIT)</div>
+          <div class="sch">Wilmington University, Delaware · 2023</div>
+        </li>
+        <li>
+          <div class="deg">Bachelor of Technology</div>
+          <div class="sch">QIS College of Engineering and Technology</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-top:none;">
+    <div class="contact-card reveal">
+      <h2>Let's build something reliable</h2>
+      <p>I'm open to Senior QA Automation, SDET, and Test Engineering / QA Lead opportunities. The fastest way to reach me is email or phone.</p>
+      <div class="contact-links">
+        <a href="mailto:sumanth.r.qa@gmail.com">✉ sumanth.r.qa@gmail.com</a>
+        <a href="tel:+13025685373">☎ +1 (302) 568-5373</a>
+        <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Sumanth Kumar Ramasani · Built with HTML, CSS &amp; JavaScript · Deployed on GitHub Pages</div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var btn = document.getElementById("menuBtn");
+  var links = document.getElementById("navLinks");
+  btn.addEventListener("click", function(){ links.classList.toggle("open"); });
+  links.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ links.classList.remove("open"); });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
